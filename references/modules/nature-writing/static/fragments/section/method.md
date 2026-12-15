@@ -37,4 +37,4 @@ Replace with the actual reproducible information.
 
 ## Deeper reference
 
-For module-motivation templates, three-elements examples, and overview-template patterns, open `references/method.md` and `references/examples/method/`.
+For module motivation and overview structure, open `references/method.md`.

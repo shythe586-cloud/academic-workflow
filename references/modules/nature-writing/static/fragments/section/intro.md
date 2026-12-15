@@ -18,7 +18,7 @@ For a broad-audience `Nature` summary paragraph, strengthen this into (See `refe
 
 ## Pipeline variants — pick one based on the material
 
-For method-heavy papers, the introduction often follows a different pattern. Common variants from curated examples (open `references/introduction.md` and `references/examples/introduction-examples.md` for full versions):
+For method-heavy papers, the introduction often follows a different pattern. Common variants (see `references/introduction.md`):
 
 - **task-then-application** — define a task abstractly, then show its applications
 - **application-first** — open with a concrete application or pain point, narrow to the task

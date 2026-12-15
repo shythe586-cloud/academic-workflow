@@ -21,13 +21,6 @@
 - For every Nature / Nature Portfolio target, make Introductions converge rapidly on an exact unknown, use literature to construct the known–unknown tension, express novelty through the question and answerable design, and align each Introduction question with a Results answer.
 - For every Nature / Nature Portfolio target, compress abstracts into a shortest evidence chain—exact gap, answer-enabling design, one main discovery, one or two decisive supports or boundaries, and a bounded payoff—retaining numbers only when they define or materially support the central claim. These three defaults were initially distilled from published NMI papers, with the Results–Discussion guidance further reinforced by flagship Nature comparisons, and generalized as Nature-style guidance; they are not official submission rules.
 
-## Typical Requests
-
-- "Write a Nature-style abstract from these figures and results."
-- "Rebuild the logic of this introduction; do not only polish the sentences."
-- "Turn these Chinese results into an English Results narrative."
-- "Prepare an initial cover letter and complete submission package from this manuscript."
-
 ## What You Need To Provide
 
 - Core claim, figures, key results, experimental facts, and target reader.

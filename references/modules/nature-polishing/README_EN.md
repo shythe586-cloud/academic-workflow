@@ -25,12 +25,6 @@
 - Published article patterns: section moves from selected Nature and Nature Communications papers.
 - Phrase support: expression families from Academic Phrasebank.
 
-## Typical Requests
-
-- "Translate this Chinese Results paragraph into Nature-style English, keeping it conservative."
-- "Polish this abstract without changing facts or citation intent."
-- "This introduction sounds too AI-written; rebuild its logic and language."
-
 ## What You Need To Provide
 
 - Source text, target section, paper type, and terms that must be preserved.

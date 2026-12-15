@@ -15,7 +15,6 @@
 - [Section 3.1 and Other Module Subsections](#section-31-and-other-module-subsections)
 - [Module Writing Pattern (Mermaid)](#module-writing-pattern-mermaid)
 - [Implementation Details](#implementation-details)
-- [Example Bank](#example-bank)
 
 
 ## Goal
@@ -78,12 +77,6 @@ Definition:
 1. Explain why this module has technical advantage over alternatives.
 2. Tie advantage to measurable behavior when possible.
 
-### Example of the Three Elements
-
-Local cite:
-
-1. `references/examples/method/example-of-the-three-elements.md`
-
 ## Method Content Decomposition
 
 ```mermaid
@@ -113,10 +106,6 @@ Sentence skeleton:
 2. `Given [input], we first ... then ... finally ...`
 3. `This produces [output], which is used for ...`
 
-Local cite:
-
-1. `references/examples/method/module-design-instant-ngp.md`
-
 ## How to Write Module Motivation
 
 `Module motivation is usually problem-driven: because a problem exists, we design xx to solve it.`
@@ -126,10 +115,6 @@ Typical opening sentences:
 1. `A remaining problem/challenge is ...`
 2. `However, we ...`
 3. `Previous methods have difficulty in ...`
-
-Local cite:
-
-1. `references/examples/method/module-motivation-patterns.md`
 
 ## How to Check Whether Method is Easy to Understand
 
@@ -161,10 +146,6 @@ Local cite:
 % Section 3.3
 ```
 
-Local cite:
-
-1. `references/examples/method/section-skeleton.md`
-
 ## Overview Subsection
 
 `Overview should usually include: setting, core contribution, optional pipeline figure pointer, and a map of what each subsection contains.`
@@ -176,17 +157,9 @@ Writing structure:
 3. If pipeline/framework is novel, point to overview figure.
 4. Tell readers what Section 3.1/3.2/3.3 covers.
 
-Local cite:
-
-1. `references/examples/method/overview-template.md`
-
 ## Section 3.1 and Other Module Subsections
 
 `Basic subsection logic: (1) motivation of this module, (2) module forward process/module design, (3) technical advantages of this module.`
-
-Local cite:
-
-1. `references/examples/method/example-of-the-three-elements.md`
 
 ## Module Writing Pattern (Mermaid)
 
@@ -200,15 +173,3 @@ flowchart TB
 ## Implementation Details
 
 `Implementation details include hyperparameters (e.g., layer count, feature dimensions), coordinate transforms/normalization, and other practical details. Put them near the end of Method or in a dedicated Implementation Details section.`
-
-## Example Bank
-
-1. `references/examples/method-examples.md`
-2. `references/examples/method/pre-writing-questions.md`
-3. `references/examples/method/module-triad-neural-body.md`
-4. `references/examples/method/module-design-instant-ngp.md`
-5. `references/examples/method/module-motivation-patterns.md`
-6. `references/examples/method/section-skeleton.md`
-7. `references/examples/method/overview-template.md`
-8. `references/examples/method/example-of-the-three-elements.md`
-9. `references/examples/method/method-writing-common-issues-note.md`

@@ -19,12 +19,6 @@
 - Do not coordinate or rewrite reviews to reduce duplication; treat an issue as consensus only when at least two reviewers raise it independently in the post-review synthesis.
 - Identify which readers would care about the work and why.
 
-## Typical Requests
-
-- "Review this introduction and Figure 1 like a Nature reviewer."
-- "Before submission, find the technical issues reviewers are most likely to attack."
-- "Give me three reviewer reports and one synthesis, not a rebuttal."
-
 ## What You Need To Provide
 
 - Manuscript, abstract, key sections, figures, legends, or author notes.

@@ -19,12 +19,6 @@
 - Answer the reviewer fully in the letter but keep manuscript changes to what readers need for the central inference; every new main-text sentence triggers a replacement, compression, deletion, or SI-relocation check to prevent revision accretion.
 - Mechanically check LaTeX revision packages for quoted-text drift, comment-response count mismatches, and clean-versus-marked manuscript text drift.
 
-## Typical Requests
-
-- "Here is the editor email and reviewer comments; generate a point-by-point response framework."
-- "Turn my Chinese revision notes into English reviewer responses."
-- "Check whether this rebuttal misses anything, sounds too strong, or lacks evidence."
-
 ## What You Need To Provide
 
 - Editor decision letter, reviewer comments, revision requirements, or existing rebuttal draft.

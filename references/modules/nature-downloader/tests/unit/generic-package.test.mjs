@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const runtimeRoots = ["SKILL.md", "README.md", "agents", "data", "examples", "scripts", "src"];
+const runtimeRoots = ["SKILL.md", "README.md", "agents", "data", "scripts", "src"];
 const textExtensions = new Set([".md", ".yaml", ".yml", ".json", ".py", ".mjs", ".tsv", ".txt"]);
 
 function filesUnder(relative) {

@@ -12,14 +12,6 @@ Translate a full English research-paper PDF or selected pages into a Simplified 
 - Read a Chinese version that retains the main visual layout of the source.
 - Apply supplied terminology or confirmed translations; later update only pages explicitly selected by the user.
 
-## Typical Requests
-
-> Use $nature-paper-trans to translate this entire English paper into a Chinese PDF.
-
-> Use $nature-paper-trans to translate pages 1–3 and 5, following the terminology list I supplied.
-
-> Use $nature-paper-trans to update original PDF page 3 in the previous translation, focusing on the right column's text footprint, and merge a new version.
-
 ## What You Need To Provide
 
 An English research-paper PDF and, optionally, page ranges, a glossary, a do-not-translate list, or confirmed translations. Page numbers refer to the **physical PDF page order**, starting at 1, rather than printed page numbers. With no range specified, the whole PDF is processed.

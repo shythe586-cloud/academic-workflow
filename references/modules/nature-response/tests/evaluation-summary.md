@@ -14,7 +14,6 @@ Rationale:
   revision with missing evidence, impossible experiment, defensive draft audit, conflicting
   reviewers, mutually blind reviewer-response separation, and per-task status tracking.
 - Each fixture includes expected behavior, forbidden behavior, and pass/fail criteria.
-- The examples show expected output shape without using real confidential reviewer comments.
 - The skill has not yet been validated on real anonymized revision packages, so `Stable` would be premature.
 
 ## Fixture coverage

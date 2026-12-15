@@ -31,21 +31,6 @@
 - 子图对齐门：由 Python axes 或 R patchwork/gtable 在最终尺寸下测量真实 panel 矩形；横排 3/4 张等跨度 panel 自动保证等宽，普通网格及“左二右一 / 左一右二”等跨行布局自动推断，可靠错位阻断导出，free-positioned hero panel、inset 和 colorbar 只能带理由豁免。
 - 渲染碰撞门：最终 PDF 每次重绘后都生成 collision JSON；可靠碰撞必须修复，可疑 overlay 必须逐项复核。
 
-## 典型请求
-
-- “把这组数据做成 Nature 风格多面板图，优先 Python。”
-- “参考 figures4papers 里 Nature Machine Intelligence 的布局，帮我补一个方法对比图。”
-- “重画这个机制示意图，导出 SVG/PDF，并给我 source data 表。”
-- “用 OpenRouter 生成 graphical abstract 草稿，但不要当作定量数据图。”
-
-## 示例预览
-
-| 方向 | 预览 | 可借鉴模式 |
-|------|------|------------|
-| 多面板论文图 | <a href="assets/gallery/fig1-material-mechanism-rich.png"><img src="assets/gallery/fig1-material-mechanism-rich.png" width="220" alt="Material design and physical validation"></a> | 机制示意、图像面板、定量结果和相关性放在同一证据链中 |
-| 图表类型 atlas | <a href="assets/chart-atlas/atlas-03-heatmaps.png"><img src="assets/chart-atlas/atlas-03-heatmaps.png" width="220" alt="Heatmap atlas"></a> | 热图、注释矩阵、聚类块和发散色标的组合模式 |
-| 第三方 figures4papers 参考 | <a href="assets/figures4papers/figure_VIGIL/figures/comparison_radar.png"><img src="assets/figures4papers/figure_VIGIL/figures/comparison_radar.png" width="220" alt="VIGIL comparison radar"></a> | 仅用于研究 layout、legend 和多指标比较语法；使用前阅读独立版权说明 |
-
 ## 你需要提供
 
 - 原始数据、已有图、图注、论文 claim 或想表达的机制。
@@ -66,7 +51,6 @@
 - `references/multipanel-evidence-architecture.md`：从 Results 级问题到 panel 证据角色、图内闭环、跨 Figure claim escalation 和主图/Extended Data/SI 去向的规划与审计。
 - `references/template-catalog.md`：volcano、ROC、marker dot plot、marginal 和 paired 的已验证 Python CSV 模板。
 - `references/chart-types.md`：常见图型选择和视觉规则。
-- `references/demos.md`：第三方 `figures4papers` 示例索引、使用边界和原创适配模式。
 - `references/qa-contract.md`：导出前检查项、source-data 约束和静态预检入口。
 - `references/ai-graphical-abstract-workflow.md`：AI 图形摘要的信息简报、构图与配色、期刊政策门、人工科学核验、披露和 provenance 工作流。
 - `references/openrouter-image-generation.md`：OpenRouter / GPT Image 2 的 provider-specific 生成与 QA 路径。
@@ -78,7 +62,6 @@
 - `scripts/audit_panel_alignment.py` 与 `scripts/panel_alignment.R`：在最终物理尺寸下测量 Matplotlib axes 或 R patchwork/gtable，对同行 3/4 panel 等宽、同行/同列边界、跨行面板共享外边界、panel 标签和重复间距执行阻断式自动审计。
 - `scripts/audit_figure_collisions.py`：对 Python/R 最终 PDF 执行自动几何碰撞审计，输出阻断性 FAIL、需复核 WARN、JSON 报告和可选带框诊断 PDF。
 - `scripts/figure_safety.py`：严格单调插值和基于数据/误差范围的标签高度 helper。
-- `assets/figures4papers/`：保留的第三方参考脚本与预览图；不自动适用本仓库 MIT License，使用前阅读 `THIRD_PARTY_NOTICES.md`。
 
 ## 边界
 

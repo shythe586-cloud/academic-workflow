@@ -88,7 +88,6 @@ If essential evidence or boundary is missing, write a placeholder and list it un
 
 The files under `references/` are deep references and the example library, not defaults. Open them on demand per the `references.on_demand` table in the manifest. Typical triggers:
 
-- The user asks for a concrete example or template → `references/examples/index.md`.
 - A section's draft has structural problems that the section fragment alone does not explain → the matching `references/<section>.md`.
 - The user needs a broad-audience `Nature` abstract opening or asks about a `summary paragraph` → `references/nature-summary-paragraph.md`.
 - The user asks "does this paragraph flow?" → `references/paragraph-flow.md`.

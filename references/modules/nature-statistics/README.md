@@ -15,12 +15,6 @@
 - 对旗舰 `Nature Article` 检查单尾/双尾、exact n、重复次数、显著与非显著 P 值、ANOVA F/df 和 t 检验 t/df。
 - 对 `Nature Machine Intelligence` 检查图注中的 n/误差/检验、source data、适用的 Reporting Summary，以及初投稿与终稿的不同要求。
 
-## 典型请求
-
-- “帮我检查这段 Statistical analysis 是否符合 Nature 风格。”
-- “图注里的 error bars、n 和 p 值怎么写更清楚？”
-- “审稿人说统计不充分，帮我列修改方案和回复草稿。”
-
 ## 你需要提供
 
 - 样本量、重复层级、实验单位、分组、检验方法和多重比较方式。

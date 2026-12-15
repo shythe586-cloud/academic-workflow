@@ -12,12 +12,6 @@
 - Preserve complex local visuals as replaceable image assets when a native redraw would be unreliable.
 - Preserve speaker notes from source PPTX files and run rendered QA on pages and the final deck.
 
-## Typical Requests
-
-- "Reconstruct these slide screenshots as a PowerPoint with individually editable elements."
-- "Convert this scanned PDF into an editable PPTX while preserving the original layout."
-- "Repair this image-only deck so its flowchart, knowledge graph, and arrows are editable."
-
 ## What You Need To Provide
 
 - Slide images, a scanned PDF, or an image-only PPT/PPTX file.
@@ -45,7 +39,7 @@
 - Copying or synchronizing the skill does not install Python packages; install them in the same Python environment that runs the CLI and require `doctor --json` to pass.
 - Use Microsoft PowerPoint on Windows or LibreOffice for rendered checks; follow the result of `python cli/image2ppt/cli.py doctor --json`.
 - Image generation and editing can use Codex OAuth or an `openai-compatible-api` Base URL, API key, and arbitrary provider model ID; third-party endpoints never receive Codex OAuth credentials.
-- Online text recognition uses a Baidu AI Studio `PADDLE_OCR_TOKEN`. Copy `config.example.yaml` to the adjacent `config.yaml` and fill the Token there; Git ignores the real configuration and it must never be committed.
+- Online text recognition uses a Baidu AI Studio `PADDLE_OCR_TOKEN`. Copy `config.template.yaml` to the adjacent `config.yaml` and fill the Token there; Git ignores the real configuration and it must never be committed.
 - The complete implementation is synchronized from [Paul-Jeo/Image2PPT](https://github.com/Paul-Jeo/Image2PPT), with its MIT License retained in this skill directory.
 
 ## Boundaries

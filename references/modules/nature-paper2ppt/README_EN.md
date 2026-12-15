@@ -12,12 +12,6 @@
 - Generate editable `.pptx`, speaker notes, and lightweight QA reports.
 - Translate Nature-style evidence narrative into short slide text and live-presentation structure.
 
-## Typical Requests
-
-- "Turn this Nature Communications paper into a 12-slide Chinese group-meeting PPT."
-- "Use the abstract and figure legends to make a first paper-presentation draft; keep it concise."
-- "Make this machine-learning paper into a deck with clear method, results, and limitations."
-
 ## What You Need To Provide
 
 - Paper PDF, DOI, arXiv link, publisher page, abstract plus figure legends, or reading notes.

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import time
 import uuid
 
 ROOT = Path(__file__).resolve().parent
@@ -83,9 +84,17 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, target)
         validate(stage, manifest)
-        if dst.exists():
-            raise FileExistsError(dst)
-        stage.rename(dst)
+        # Windows can briefly hold newly written files open after validation.
+        for attempt in range(6):
+            if os.path.lexists(dst):
+                raise FileExistsError(dst)
+            try:
+                stage.rename(dst)
+                break
+            except PermissionError as exc:
+                if getattr(exc, 'winerror', None) not in (5, 32) or attempt == 5:
+                    raise
+                time.sleep(0.15 * 2**attempt)
     print(f"Verified {NAME}: {len(manifest['modules'])} modules, {len(manifest['files'])} files. {dst}")
 
 

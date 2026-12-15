@@ -18,12 +18,6 @@
 - Link samples, conditions, observations, anomalies, next actions, and raw attachments.
 - Archive raw materials from Feishu, chat records, or CLI input into the same experiment-log format.
 
-## Typical Requests
-
-- "Record an experiment: 316L chloride-salt corrosion at 500°C for 300 h in Ar, mass loss 0.0032 g."
-- "Turn these experiment photos into today's Obsidian lab log."
-- "Use this voice transcript to create a standard experiment record and list missing information."
-
 ## What You Need To Provide
 
 - Experiment date, sample, conditions, steps, observations, or raw attachments.

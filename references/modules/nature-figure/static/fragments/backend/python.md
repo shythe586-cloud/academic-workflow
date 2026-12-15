@@ -47,8 +47,6 @@ Use `text.usetex = True` only when LaTeX is installed and math-rich labels are r
 - `references/template-catalog.md` — validated CSV-driven volcano, ROC, dot-plot, marginal, and paired templates backed by `scripts/plot_templates.py`.
 - `references/common-patterns.md` — hero panels, legend-only axes, dark image plates, asymmetric layouts.
 - `references/chart-types.md` — radar, 3D sphere, fill_between, scatter patterns.
-- `references/tutorials.md` — end-to-end walkthroughs for bars, trends, heatmaps.
-- `references/demos.md` — third-party figures4papers demo map, copyright boundary, and original Python reimplementation guidance.
 - `scripts/validate_figure.py` — dependency-free source preflight before rendering and visual QA.
 - `scripts/audit_pdf_text.py` — dependency-free `Tf` scan of exported PDF text runs; use it to enforce the 5 pt glyph floor after rendering.
 - `scripts/audit_panel_alignment.py` — mandatory render-time Matplotlib axes alignment gate for every multi-panel figure; call `require_matplotlib_panel_alignment()` after the final layout draw and before export.

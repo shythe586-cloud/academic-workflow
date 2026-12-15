@@ -19,12 +19,6 @@
 | `revise` | Existing paragraph or section | Gap analysis, reordering, and polishing |
 | `hybrid` | Draft plus expansion target | Preserve existing text while filling structure |
 
-## Typical Requests
-
-- "I have a grant title; first break down the scientific questions and research content, do not write prose yet."
-- "This introduction is scattered; rebuild it with the proposal-first workflow."
-- "Expand this draft into a proposal framework and mark evidence gaps."
-
 ## What You Need To Provide
 
 - Research topic, target reader, submission/application type, and available materials.

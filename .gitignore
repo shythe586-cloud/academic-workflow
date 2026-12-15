@@ -7,3 +7,19 @@ node_modules/
 .history/
 .DS_Store
 Thumbs.db
+
+# Keep demonstration material out of releases.
+examples/
+samples/
+demos/
+evals/
+gallery/
+chart-atlas/
+figures4papers/
+example-*
+worked-example-*
+*.example.*
+demos.md
+references/modules/nature-figure/references/tutorials.md
+references/modules/nature-academic-search/references/pubmed-28344011.*
+references/modules/nature-image2ppt/config.yaml

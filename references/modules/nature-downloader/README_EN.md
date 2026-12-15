@@ -72,58 +72,6 @@ python3 scripts/configure_credentials.py contact-email researcher@example.org
 
 The email is stored as non-secret settings in `~/.config/lit-dl/settings.json`.
 
-## Download Examples
-
-Download main PDFs by DOI:
-
-```bash
-node scripts/batch_download.mjs \
-  --dois "10.1007/s00122-021-03957-1,10.1111/pbi.14066" \
-  --no-si \
-  --out "./literature-downloads"
-```
-
-Chinese titles use the CNKI route only:
-
-```bash
-node scripts/batch_download.mjs \
-  --title "乡村振兴背景下数字治理研究" \
-  --no-si \
-  --out "./literature-downloads"
-```
-
-For an exact English OA title:
-
-```bash
-node scripts/batch_download.mjs \
-  --title "Attention Is All You Need" \
-  --open-access \
-  --no-si \
-  --out "./literature-downloads"
-```
-
-Search by topic and download SI:
-
-```bash
-node scripts/batch_download.mjs \
-  --topic "rice blast resistance gene" \
-  --count 10 \
-  --si \
-  --out "./literature-downloads"
-```
-
-For a known lawful full-text URL:
-
-```bash
-node scripts/batch_download.mjs \
-  --pdf-url "https://arxiv.org/pdf/1706.03762" \
-  --title "Attention Is All You Need" \
-  --no-si \
-  --out "./literature-downloads"
-```
-
-Use `--language zh|en` or `--route cnki|open_access|elsevier|springer_nature|ieee|web_access` to override ambiguous metadata. A `--source-url` pointing to CNKI forces the Chinese CNKI route.
-
 ## API Failure and Web Access Fallback
 
 When Elsevier, Springer Nature, or IEEE APIs return no entitlement or no full text, the downloader tries PMC, Unpaywall, publisher OA, and lawful repositories first. Only when API and OA routes fail does it return `api_fallback_confirmation_required`; after confirmation, rerun with the publisher-specific choice:
@@ -134,12 +82,6 @@ When Elsevier, Springer Nature, or IEEE APIs return no entitlement or no full te
 ```
 
 For the whole batch, use `--api-fallback-web` or `--no-api-fallback-web`. Web Access reuses the user's logged-in Chrome institutional session; login, QR approval, OTP, and complex verification remain user actions.
-
-## Typical Requests
-
-- "Configure my university library entry point so future paper downloads can reuse it."
-- "Use my logged-in Chrome session to download PDFs for these DOIs into the current project."
-- "Use the authorized CNKI route for this Chinese paper; save it if possible and explain why if not."
 
 ## What You Need To Provide
 

@@ -31,21 +31,6 @@ Start with a figure contract rather than a template:
 - Panel-alignment gate: Python axes or R patchwork/gtable measures real panel rectangles at final dimensions; horizontal rows of three or four equal-span panels must be equal width, regular grids and unequal-span `left two/right one` or mirrored layouts are inferred automatically, reliable misalignment blocks export, and free-positioned hero panels, insets, or colorbars require reasoned exemptions.
 - Rendered collision gate: regenerate a collision JSON after every final-PDF render; reliable collisions must be fixed and ambiguous overlays reviewed individually.
 
-## Typical Requests
-
-- "Make a Nature-style multi-panel figure from this dataset, preferably in Python."
-- "Use the figures4papers Nature Machine Intelligence layout as a reference and add a method-comparison figure."
-- "Redraw this mechanism schematic, export SVG/PDF, and give me the source-data table."
-- "Use OpenRouter to draft a graphical abstract, but do not treat it as a quantitative data figure."
-
-## Example Preview
-
-| Direction | Preview | Reusable Pattern |
-|-----------|---------|------------------|
-| Multi-panel manuscript figure | <a href="assets/gallery/fig1-material-mechanism-rich.png"><img src="assets/gallery/fig1-material-mechanism-rich.png" width="220" alt="Material design and physical validation"></a> | Mechanism schematic, image panels, quantitative results, and correlation in one evidence chain |
-| Chart-type atlas | <a href="assets/chart-atlas/atlas-03-heatmaps.png"><img src="assets/chart-atlas/atlas-03-heatmaps.png" width="220" alt="Heatmap atlas"></a> | Heatmaps, annotation matrices, cluster blocks, and diverging color scales |
-| Third-party figures4papers reference | <a href="assets/figures4papers/figure_VIGIL/figures/comparison_radar.png"><img src="assets/figures4papers/figure_VIGIL/figures/comparison_radar.png" width="220" alt="VIGIL comparison radar"></a> | Study layout, legend, and multi-metric comparison grammar only; read the separate copyright notice before use |
-
 ## What You Need To Provide
 
 - Raw data, existing figure, legend, manuscript claim, or intended mechanism.
@@ -66,7 +51,6 @@ Start with a figure contract rather than a template:
 - `references/multipanel-evidence-architecture.md`: planning and audit from Results-level question to panel evidence roles, within-figure closure, cross-figure claim escalation, and main-figure/Extended-Data/SI placement.
 - `references/template-catalog.md`: validated Python CSV templates for volcano, ROC, marker dot plot, marginal, and paired figures.
 - `references/chart-types.md`: chart selection and visual rules.
-- `references/demos.md`: third-party `figures4papers` index, use boundaries, and original adaptation patterns.
 - `references/qa-contract.md`: export QA, source-data constraints, and static-preflight entry points.
 - `references/ai-graphical-abstract-workflow.md`: message brief, composition and color, journal-policy gate, human scientific verification, disclosure, and provenance for AI-assisted graphical abstracts.
 - `references/openrouter-image-generation.md`: provider-specific OpenRouter / GPT Image 2 generation and QA.
@@ -78,7 +62,6 @@ Start with a figure contract rather than a template:
 - `scripts/audit_panel_alignment.py` and `scripts/panel_alignment.R`: measure final-size Matplotlib axes or R patchwork/gtable geometry and block unequal widths in three/four-panel rows, row/column edges, shared outer edges of spanning panels, panel labels, or repeated-gutter misalignment.
 - `scripts/audit_figure_collisions.py`: automatic geometry audit for final Python/R PDFs, with blocking FAIL findings, review-required WARN findings, JSON output, and an optional marked diagnostic PDF.
 - `scripts/figure_safety.py`: strict monotone interpolation and data/uncertainty-driven label positioning helpers.
-- `assets/figures4papers/`: retained third-party scripts and previews; the repository MIT License does not automatically apply, so read `THIRD_PARTY_NOTICES.md` before use.
 
 ## Boundaries
 

@@ -14,12 +14,6 @@
 - 对旗舰 `Nature Article` 检查声明位置、强制仓储、审稿访问、中心代码、材料和结构数据文件。
 - 对 `Nature Machine Intelligence`（NMI）检查 Data Availability、其后独立的 Code availability、审稿期数据/中心代码访问、限制条件和 Software Submission Checklist。
 
-## 典型请求
-
-- “帮我把这篇稿子的 Data Availability 写成 Nature 风格。”
-- “这些数据有一部分不能公开，帮我写受控访问说明。”
-- “检查我的数据声明是否缺 accession、仓储或许可证。”
-
 ## 你需要提供
 
 - 支撑每个图表或结论的数据来源。

@@ -16,12 +16,6 @@
 
 `nature-academic-search` is for one-off search and citation checks; `nature-literature-pipeline` is for continuous subscription and periodic delivery. The former answers "find papers now"; the latter answers "keep watching this area."
 
-## Typical Requests
-
-- "Track new papers on marine concrete chloride diffusion and machine learning every morning."
-- "Create a weekly literature pipeline for this keyword set."
-- "Score papers from the last seven days, keep the Top 5, and archive them."
-
 ## What You Need To Provide
 
 - Research topic, keywords, exclusion terms, priority journals, or priority authors.

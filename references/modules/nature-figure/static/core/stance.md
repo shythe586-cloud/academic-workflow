@@ -21,7 +21,6 @@ Prefer **unified method families across all panels** over maximal hue separation
 - Preserve canonical model capitalization in display labels. Legend entries use display-style initial capitalization; prose follows normal sentence grammar. Never apply blind `.title()` transformations to names such as `XGBoost`, `DeepSeek`, `GPT-5.2`, or `RF`.
 - Require the render-time alignment gate for every multi-panel layout, followed by a final-size, panel-by-panel visual inspection. Source validation cannot prove color hierarchy, label clearance, legend spacing, or complete uncertainty coverage.
 - When the user asks for broad `Nature` style rather than ML/NMI-specific style, read `references/nature-2026-observations.md` before choosing layout.
-- When the user references `figures4papers` or the older `scientific-figure-making` skill, treat this skill as the successor and open `references/demos.md` for the third-party demo map, copyright boundary, and original reimplementation guidance.
 
 ## User-facing privacy rule
 
@@ -31,7 +30,7 @@ Do not disclose private local paths, private filenames, chat-attachment names, i
 
 - Python or R figures for **papers, slides, or reports** targeting Nature, Science, Cell, NeurIPS, ICLR, or similar venues.
 - Requests involving **grouped bars, trend lines, heatmaps, radar plots, multi-panel grids**, or **PDF/SVG/high-DPI** output.
-- Any mention of "Nature style", "publication figure", "paper figure", "SCI figure", "figures4papers", "scientific-figure-making", "R plotting template", or "high-quality scientific plot".
+- Any mention of "Nature style", "publication figure", "paper figure", "SCI figure", "scientific-figure-making", "R plotting template", or "high-quality scientific plot".
 - Requests to improve a figure's logic, aesthetics, panel layout, figure legend, export quality, or journal-readiness.
 
 ## When NOT to load

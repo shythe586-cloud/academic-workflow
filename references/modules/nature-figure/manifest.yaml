@@ -110,11 +110,7 @@ references:
       path: references/vector-schematic-style-rules.md
     - condition: writing or auditing figure/table legend text — Fig. N | title, panel style, stats in legend, Source Data boilerplate, attribution; load the flagship Nature requirements too when that is the target journal
       path: references/figure-legend-conventions.md
-    - condition: "end-to-end walkthroughs: bars, trends, heatmaps"
-      path: references/tutorials.md
     - condition: "validated Python CSV templates: volcano, ROC, marker dot plot, marginal density, or paired plot"
       path: references/template-catalog.md
     - condition: "radar, 3D sphere, fill_between, scatter, ablation-line, probability/manifold concept patterns"
       path: references/chart-types.md
-    - condition: third-party figures4papers demo lookup, copyright-aware reference use, or original pattern reimplementation
-      path: references/demos.md

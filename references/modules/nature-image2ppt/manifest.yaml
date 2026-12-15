@@ -13,4 +13,4 @@ runtime:
   python: ">=3.10"
   entrypoint: cli/image2ppt/cli.py
   requirements: requirements.txt
-  config_template: config.example.yaml
+  config_template: config.template.yaml

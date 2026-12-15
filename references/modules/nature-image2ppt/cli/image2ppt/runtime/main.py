@@ -496,7 +496,7 @@ Agent-only image_gen.imagegen tool and does not perform a network API probe.
         description="""Configure API fallback values used by image2ppt image commands.
 
 Values are written to the active config file. A project-level config.yaml beside
-config.example.yaml takes precedence over the legacy user-level file. Environment
+config.template.yaml takes precedence over the legacy user-level file. Environment
 variables still win at runtime. API keys are masked in command output.
 """,
         formatter_class=HELP_FORMATTER,

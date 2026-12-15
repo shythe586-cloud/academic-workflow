@@ -16,14 +16,6 @@
 - Generate claims, specification, abstract, abstract drawing, and full review draft.
 - Check whether every claim feature can be traced back to source evidence.
 
-## Typical Requests
-
-- "Convert this paper into a Chinese invention patent disclosure and claim draft."
-- "Scan this project, identify patent points, and draft a technical disclosure."
-- "Merge these new materials into the existing disclosure and save a new Word version."
-- "Extract only the patentable points first; do not write the full specification yet."
-- "Compare the paper claims and patent claims, and find features without evidence."
-
 ## What You Need To Provide
 
 - Paper PDF, technical report, code, figures, experiment records, or inventor notes.

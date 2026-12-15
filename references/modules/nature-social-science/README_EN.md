@@ -15,14 +15,6 @@
 - Audit argument paragraphs for overclaiming, verb-evidence mismatch, and concept conflation.
 - Prepare supervisor communication materials and the argumentation sections of proposals.
 
-## Typical Requests
-
-- "I want to study social media's effect on teenagers — help me find a thesis topic."
-- "Has anyone done this before? Is my topic novel?"
-- "Help me anticipate how a reviewer would attack this research question."
-- "Is this conclusion overclaimed? My data only supports correlation."
-- "Help me sort out the argumentation section of my proposal."
-
 ## What You Need To Provide
 
 - Your interest, broad topic, or tentative research question (any one as the starting point).

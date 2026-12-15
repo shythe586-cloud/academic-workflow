@@ -41,37 +41,6 @@ Daily pushes should NOT include a fixed "与 vault 的关联" field or forced wi
 | 🧭 点评 | 说明对研究主线的实际价值、局限、是否值得全文精读；不机械写 vault 关联 |
 | ⭐ 评分 | 粗筛综合得分（0-10），帮助判断优先级；内部六维评分仍用 0-100 并校验各维度上限 |
 
-## Example
-
-All papers, identifiers, dates, and numerical results in this example are synthetic.
-
-```markdown
-📅 YYYY-MM-DD 文献日报 | Research Field Daily
-
-━━━━━━━━━━━━━━━━━━━━
-
-🏅 #1 | Electrochemical monitoring of impurity X in compound A-B-C system via advanced voltammetry
-Electrochimica Acta, 2026 | Zhang, Li, Wang et al. | CAS Institute | ⭐ 9.2/10 | 分流：A_核心主线
-DOI: <DOI> | arXiv: <ARXIV_ID>
-
-💡 一句话：First application of method X to system Y for impurity quantification, detection limit improved ~5× over prior art。
-
-🔬 方法：500°C MgCl₂-KCl-NaCl；Pt 工作电极，Ag/AgCl 参比；Ar + 不同 H₂O 分压；SWV 定量 MgOHCl，同时用滴定交叉验证。
-
-📊 关键结果：
-  · SWV 检测限 8 ppm O（vs. prior art CV method ~39 ppm）
-  · 峰电流与 MgOHCl 浓度线性 R²=0.997（0-200 ppm 范围）
-  · 200 h 稳定性测试中峰位漂移 <5 mV
-
-🧭 点评：A 类候选。价值在于把杂质监测灵敏度从 CV 推到 SWV，直接服务监测-控制-验证闭环；需要全文核查参比电极稳定性和标定方法。
-
-📎 https://example.org/paper
-
-━━━━━━━━━━━━━━━━━━━━
-
-🏅 #2 | ...
-```
-
 ## Delivery
 
 ```python

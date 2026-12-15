@@ -86,60 +86,6 @@ python3 scripts/configure_credentials.py contact-email researcher@example.org
 
 该邮箱保存在非秘密配置 `~/.config/lit-dl/settings.json`。
 
-## 下载示例
-
-按 DOI 下载正文：
-
-```bash
-node scripts/batch_download.mjs \
-  --dois "10.1007/s00122-021-03957-1,10.1111/pbi.14066" \
-  --no-si \
-  --out "./文献自动下载"
-```
-
-中文题名只走知网：
-
-```bash
-node scripts/batch_download.mjs \
-  --title "乡村振兴背景下数字治理研究" \
-  --no-si \
-  --out "./文献自动下载"
-```
-
-默认 PDF 优先、允许 CAJ；只接受 PDF 时增加 `--cnki-format pdf`。学校提供专用知网入口时增加 `--cnki-url URL`。
-
-英文 OA 精确题名：
-
-```bash
-node scripts/batch_download.mjs \
-  --title "Attention Is All You Need" \
-  --open-access \
-  --no-si \
-  --out "./文献自动下载"
-```
-
-主题检索并下载 SI：
-
-```bash
-node scripts/batch_download.mjs \
-  --topic "rice blast resistance gene" \
-  --count 10 \
-  --si \
-  --out "./文献自动下载"
-```
-
-已知合法全文 URL：
-
-```bash
-node scripts/batch_download.mjs \
-  --pdf-url "https://arxiv.org/pdf/1706.03762" \
-  --title "Attention Is All You Need" \
-  --no-si \
-  --out "./文献自动下载"
-```
-
-元数据冲突时可用 `--language zh|en` 或 `--route cnki|open_access|elsevier|springer_nature|ieee|web_access` 覆盖。`--source-url` 指向 CNKI 时强制中文 CNKI 路由。
-
 ## API 失败与 Web Access 回退
 
 三家 API 返回无 entitlement 或无全文时，会先自动尝试 PMC、Unpaywall、出版商 OA 和合法仓储。只有 API 与 OA 都未取得全文时，才返回 `api_fallback_confirmation_required`；确认后按出版商重新运行：

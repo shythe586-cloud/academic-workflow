@@ -14,12 +14,6 @@
 - Check flagship `Nature Article` statement placement, mandatory repositories, reviewer access, central code, materials, and structure-data files.
 - Check `Nature Machine Intelligence` (NMI) Data Availability, the following separate Code availability section, review-stage data/central-code access, restrictions, and the Software Submission Checklist.
 
-## Typical Requests
-
-- "Write this manuscript's Data Availability statement in Nature style."
-- "Some data cannot be public; draft a controlled-access statement."
-- "Check whether my data statement is missing accessions, repositories, or licenses."
-
 ## What You Need To Provide
 
 - The data source supporting each figure, table, or conclusion.

@@ -12,12 +12,6 @@
 - Flag volume-year conflicts, author-order problems, page mismatches, title differences, and wrong DOI targets.
 - Verify Chinese references through CNKI or Chinese-language sources for author names, journal names, and pages.
 
-## Typical Requests
-
-- "Check these 50 references one by one and mark the ones that must be fixed."
-- "These DOIs may be wrong; find the real titles and page ranges."
-- "Turn the incorrect fields in this BibTeX file into patch suggestions."
-
 ## What You Need To Provide
 
 - Reference list, single citation, BibTeX, RIS, Zotero item key, or manuscript bibliography page.

@@ -12,12 +12,6 @@
 - 将无法可靠原生重建的复杂局部保留为可替换图片资产。
 - 保留源 PPTX 的 speaker notes，并对页面和最终文件执行渲染 QA。
 
-## 典型请求
-
-- “把这些幻灯片截图还原成可以逐个编辑元素的 PowerPoint。”
-- “把这个扫描 PDF 转成可编辑 PPTX，保留原来的版式。”
-- “修复这份图片型 PPT，让流程图、知识图谱和箭头可以编辑。”
-
 ## 你需要提供
 
 - 幻灯片图片、扫描 PDF 或图片型 PPT/PPTX 文件。
@@ -45,7 +39,7 @@
 - 复制或同步技能文件不会自动安装 Python 包；必须在实际运行 CLI 的同一 Python 环境中安装依赖，并以 `doctor --json` 成功为准。
 - 使用 Microsoft PowerPoint（Windows）或 LibreOffice 完成渲染检查；以 `python cli/image2ppt/cli.py doctor --json` 的结果为准。
 - 图片生成和编辑可使用 Codex OAuth，或通过 `openai-compatible-api` 配置任意兼容 OpenAI Images API 的 Base URL、API Key 和模型 ID；第三方端点不会收到 Codex OAuth 凭证。
-- 在线文字识别使用百度 AI Studio `PADDLE_OCR_TOKEN`。将 `config.example.yaml` 复制为同目录的 `config.yaml` 后填写 Token；真实配置已被 Git 忽略，不能提交。
+- 在线文字识别使用百度 AI Studio `PADDLE_OCR_TOKEN`。将 `config.template.yaml` 复制为同目录的 `config.yaml` 后填写 Token；真实配置已被 Git 忽略，不能提交。
 - 完整实现同步自 [Paul-Jeo/Image2PPT](https://github.com/Paul-Jeo/Image2PPT)，并在本技能目录中保留 MIT License。
 
 ## 边界

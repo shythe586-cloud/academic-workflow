@@ -345,4 +345,3 @@ ax.spines['left'].set_bounds(0, y_max)
 - [api.md](api.md) — PALETTE and core helper signatures
 - [common-patterns.md](common-patterns.md) — Bar, trend, and layout patterns
 - [design-theory.md](design-theory.md) — Rationale and color theory
-- [tutorials.md](tutorials.md) — Full end-to-end walkthroughs

@@ -12,14 +12,6 @@
 - Read a paper with impressive-looking results and see its control conditions, ablations, and scope before deciding how much to trust it.
 - Prepare for reviewing or writing related work by pinning down the mechanism and the evidence boundary first.
 
-## Typical Requests
-
-- "Read this paper closely for me — I want to know how the authors actually arrived at this design."
-- "What does each term in this formula mean? Give me an example I can work through myself."
-- "What does the first figure want me to believe, and does it hold up?"
-- "Is the baseline comparison fair? Were hyperparameters picked on the test set?"
-- "Which design choices carry the result, and which ones could be removed without changing the conclusion?"
-
 ## What You Need To Provide
 
 - The paper itself: a PDF, an arXiv identifier or link, a publisher HTML page, or pasted text.

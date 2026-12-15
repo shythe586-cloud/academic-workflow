@@ -21,13 +21,6 @@
 - 对所有 Nature / Nature Portfolio 目标的 Introduction，快速从具体问题收敛到精确 unknown，用文献建立 known–unknown 张力，以问题和可回答它的设计体现 novelty，并逐项对齐 Introduction 问题链与 Results 答案链。
 - 对所有 Nature / Nature Portfolio 目标的 Abstract，按“精确 gap → 可回答的设计 → 主发现 → 1–2 个决定性支撑/边界 → 意义”压缩为最短证据链，数字仅在定义或实质支撑核心 claim 时保留。这三组默认最初来自 NMI 已发表论文语料归纳，其中 Results–Discussion 又经旗舰 Nature 论文对照加强；它们适用于 Nature 风格写作，但都不是官方投稿规则。
 
-## 典型请求
-
-- “根据这些图和结果写一个 Nature 风格 abstract。”
-- “帮我重建 introduction 的逻辑，不要只润色句子。”
-- “把这些中文结果整理成英文 Results 叙事。”
-- “根据这篇稿件准备首次投稿 cover letter 和完整 submission package。”
-
 ## 你需要提供
 
 - 核心 claim、图表、关键结果、实验事实和目标读者。

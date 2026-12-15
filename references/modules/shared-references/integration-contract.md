@@ -259,16 +259,6 @@ forwards to the canonical file. Only owner SKILLs use layer 0;
 shared helpers (`research_wiki.py`, `save_trace.sh`, …) stay on
 the standard chain.
 
-#### Examples
-
-- ✅ Resolved-via-chain invocation: `python3 "$WIKI_SCRIPT" ingest_paper <root> --arxiv-id <id>` (where `$WIKI_SCRIPT` was set by the chain above with `<helper>=research_wiki.py`)
-- ✅ Resolver block + policy A above for `verify_paper_audits.sh` (submission-gate verifier)
-- ❌ Hard-coded `python3 tools/research_wiki.py …` from a downstream skill that may run in a project without `tools/` on disk — it silently exits 2 and the caller proceeds with no side effect.
-- ❌ N skills each paraphrasing the same 10-line bash snippet. When one drifts, they all drift.
-
-If the same 3+ lines of prose appear in more than two SKILL.md files,
-factor them into a helper.
-
 ### 3. Concrete artifact or log entry
 
 Successful execution must leave an observable side effect: a file, a

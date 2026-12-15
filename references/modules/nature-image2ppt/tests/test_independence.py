@@ -29,7 +29,7 @@ class StaticIndependenceTests(unittest.TestCase):
             ROOT / "agents",
             ROOT / ".github",
             ROOT / "NOTICE.md",
-            ROOT / "config.example.yaml",
+            ROOT / "config.template.yaml",
         ]
         hits = []
         for root in roots:

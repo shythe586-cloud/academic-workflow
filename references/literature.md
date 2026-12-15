@@ -26,23 +26,7 @@ python $reader read '附件或条目键' --pages 1-5
 python $reader read '笔记键'
 ```
 
-`sync` 使用 UTF-8 JSON，`data` 用 Zotero 可写题录字段，`pdf` 相对于清单或使用绝对路径。清单由执行者整理，用户无需手填。例子中的占位字段必须换成核实内容。
-
-```json
-{
-  "project": "项目名",
-  "papers": [
-    {
-      "data": {
-        "itemType": "journalArticle", "title": "原题", "date": "2023",
-        "creators": [{"creatorType": "author", "lastName": "姓", "firstName": "名"}],
-        "publicationTitle": "刊名", "abstractNote": "来源摘要"
-      },
-      "tags": ["研究主题"], "pdf": "论文.pdf"
-    }
-  ]
-}
-```
+`sync` 使用 UTF-8 JSON。根对象包含项目名 `project` 和题录数组 `papers`。每条记录含 Zotero 可写题录字段对象 `data`、标签数组 `tags` 和相对于清单或使用绝对路径的 `pdf`。清单由执行者按核实的材料整理，无需用户手填。
 
 有 DOI 加 `data.DOI`，缺 PDF 省略 `pdf`。只使用核实的题录字段，避免把 `collections`、`tags` 或其他管理字段放进 `data`。脚本按 DOI 或题名和年份查重，冲突先核对。保留已有分类、标签、附件和笔记。已读后在对应行增加 `read: true` 和多段纯文本 `note` 再同步，条目同时属于候选和核心，已补全文的移出待补分类。AI 笔记以项目标签区分，存在内容差异时保留原笔记并报告，不能以覆盖人工编辑的方式更新。回读 `list` 和 `read` 验收，记录键和缺口。清单只在导览和库已验收后清理。
 

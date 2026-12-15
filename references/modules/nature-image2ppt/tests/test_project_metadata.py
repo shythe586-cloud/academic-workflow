@@ -44,7 +44,7 @@ class ProjectMetadataTests(unittest.TestCase):
         self.assertIn("[中文说明](README.md)", readme_en)
         for readme in (readme_cn, readme_en):
             self.assertIn("https://github.com/Paul-Jeo/Image2PPT", readme)
-            self.assertIn("config.example.yaml", readme)
+            self.assertIn("config.template.yaml", readme)
             self.assertIn("config.yaml", readme)
             self.assertNotIn("assets/readme/", readme)
         self.assertEqual(
@@ -53,7 +53,7 @@ class ProjectMetadataTests(unittest.TestCase):
         )
 
     def test_public_config_template_contains_no_secret(self) -> None:
-        yaml_template = (SKILL_ROOT / "config.example.yaml").read_text(encoding="utf-8")
+        yaml_template = (SKILL_ROOT / "config.template.yaml").read_text(encoding="utf-8")
         self.assertRegex(yaml_template, r'(?m)^PADDLE_OCR_TOKEN:\s*""\s*$')
         self.assertNotIn("sk-", yaml_template)
         self.assertFalse((SKILL_ROOT / ".env.example").exists())

@@ -80,15 +80,6 @@ Format: `{FirstAuthorLast}{Year}_{中文核心关键词}.md`
 - **Year**: 4 digits, no space after author name.
 - **Keywords**: 2-4 Chinese words connected by underscores, derived from the paper's core contribution (not generic like `文献`).
 
-### Examples
-
-| Good | Bad |
-|------|-----|
-| `Goods2004_商业硝酸盐_304_316_长期腐蚀.md` | `goodscorrosionofstainlesssteelscarbon2004.md` |
-| `Author2018_topic_method.md` | `authortopicmethodology2018.md` |
-| `Kruizenga2011_316SS失效分析_氧覆盖.md` | `kruizengastainlesssteelcorrosion2011.md` |
-| `Author2025_topic_application.md` | `author2025topicengineeringapplication.md` |
-
 ## Directory Discipline
 
 Subagents frequently create short directory names (`A/笔记/`, `B/笔记/`). Always verify and correct to full names:

@@ -25,12 +25,6 @@
 - 发表论文模式：精选 Nature 与 Nature Communications 文章的 section moves。
 - 短语支持：Academic Phrasebank 中适合学术论文的表达族。
 
-## 典型请求
-
-- “把这段中文结果翻译成 Nature 风格英文，保持克制。”
-- “润色 abstract，不要改变事实和引用意图。”
-- “这段 introduction 太像 AI 写的，帮我重构逻辑和语言。”
-
 ## 你需要提供
 
 - 原文、目标章节、论文类型和希望保留的术语。

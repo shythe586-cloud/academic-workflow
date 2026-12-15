@@ -44,32 +44,3 @@ When the user supplies Chinese notes:
 2. Build the tracker using English action labels.
 3. Draft the response letter in polished English.
 4. Add `中文核对` only for decisions, missing facts, and high-risk issues.
-
-## Tone correction examples
-
-Chinese author note:
-
-```text
-审稿人没有理解我们的方法。
-```
-
-Response stance:
-
-```text
-We agree that the original Methods description did not make this distinction sufficiently clear.
-We have revised the Methods to clarify [specific distinction and location].
-```
-
-Chinese author note:
-
-```text
-这个实验超出了我们的能力。
-```
-
-Response stance:
-
-```text
-We agree that this experiment would provide an additional test of [claim]. However, it would require
-[new cohort/system/longitudinal design], which is outside the scope of the present study. We have
-therefore softened the claim and added a limitation in [location].
-```

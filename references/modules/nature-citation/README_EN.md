@@ -13,12 +13,6 @@
 - Export inspectable RIS by default and block records with missing, surname-only, or otherwise incomplete author metadata before export.
 - Retrieve structured authors by DOI or PMID while retaining order, given names or initials, suffixes, and collective authors.
 
-## Typical Requests
-
-- "Split this introduction paragraph and add Nature-series citations."
-- "Use only CNS and subjournal papers from the last five years to support these claims."
-- "I have confirmed these DOIs; export them in a Zotero-importable format."
-
 ## What You Need To Provide
 
 - Passage to cite, claim list, DOI list, or PMID list.

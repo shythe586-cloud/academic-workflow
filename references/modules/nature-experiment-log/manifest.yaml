@@ -23,10 +23,4 @@ templates:
       path: templates/equipment-tracking.md
 
 references:
-  on_demand:
-    - condition: user needs a complete corrosion, soaking, or general materials experiment log example
-      path: references/example-log.md
-    - condition: electrochemical characterization, CV, SWV, EIS, electrode setup, or electrochemical window logging
-      path: references/example-electrochemical.md
-    - condition: thermal stability, heating, furnace, muffle furnace, tube furnace, or temperature-program experiment logging
-      path: references/example-thermal-stability.md
+  on_demand: []

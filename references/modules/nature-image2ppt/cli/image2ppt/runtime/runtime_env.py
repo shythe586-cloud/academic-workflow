@@ -64,7 +64,7 @@ def config_path(home: Path | None = None) -> Path:
     user = user_config_path()
     if user.is_file():
         return user
-    # A fresh project-local Skill creates config.yaml beside config.example.yaml.
+    # A fresh project-local Skill creates config.yaml beside config.template.yaml.
     return project
 
 

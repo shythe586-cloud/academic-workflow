@@ -13,13 +13,6 @@
 - Audit strict external citations for a target paper while excluding self-citations, team citations, and obvious collaboration-network citations.
 - Identify how academy members, Fellows, highly cited scholars, institutional leaders, or field experts cited a target paper.
 
-## Typical Requests
-
-- "Check the strict external citations for this paper and list influential citers."
-- "Find 20 recent Nature/Science/Cell-related papers on this topic."
-- "Convert these DOIs into Nature-style references and export RIS."
-- "Add MeSH terms and synonyms to this PubMed query."
-
 ## What You Need To Provide
 
 - Search topic, keywords, time range, journal scope, or target DOI.

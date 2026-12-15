@@ -12,13 +12,6 @@
 - Examine conclusion boundaries, author-stated limitations, and unresolved questions.
 - Derive falsifiable and actionable candidate research ideas from the evidence chain.
 
-## Typical Requests
-
-- "Use `nature-paper-card` to deep-read this PDF and generate a complete Paper Card."
-- "Analyze the method modules, essential equations, and experiment-to-claim evidence chain."
-- "What does this paper actually demonstrate, and what does it not demonstrate?"
-- "Propose testable follow-up directions based on the paper's limitations."
-
 ## What You Need To Provide
 
 - A paper PDF, DOI, arXiv page, publisher article, pasted text, or an existing `nature-reader` source map.

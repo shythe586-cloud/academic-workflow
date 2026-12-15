@@ -12,15 +12,6 @@ Compile an academic manuscript or research report from Markdown into journal- or
 - Extracting styles from actual paragraphs in a formatted reference paper, applying them by role to a manuscript, and checking the result.
 - Papers whose equations must stay editable and numbered, rather than images or plain text.
 
-## Typical Requests
-
-- "Export this manuscript as the Word file our graduate school requires."
-- "Typeset it to this journal template, number equations per chapter, GB/T 7714 references."
-- "Give me a general version first, then the school version of the same paper."
-- "Equations and tables must stay editable in Word, not images."
-- "Format A.docx like B.docx and check headings, body text, captions and equations."
-- "Format this manuscript using the journal's PDF, Word file, screenshots or pasted instructions; automatically recognize image-based requirements and check each rule."
-
 ## What You Need To Provide
 
 - **The manuscript**: a Markdown file. If it is plain text, a PDF or an old `.docx`, this skill normalizes it to Markdown first and leaves the original untouched.

@@ -135,5 +135,3 @@ references:
       path: ../nature-shared/core/research-compliance.md
     - condition: deeper Chinese-author repair patterns beyond the language fragment
       path: references/chinese-author-workflow.md
-    - condition: user wants concrete abstract/introduction/method examples
-      path: references/examples/index.md

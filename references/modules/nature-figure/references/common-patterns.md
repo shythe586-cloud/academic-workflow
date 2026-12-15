@@ -366,6 +366,4 @@ Rules:
 - [api.md](api.md) — Helper function signatures and PALETTE
 - [design-theory.md](design-theory.md) — Rationale behind every pattern above
 - [nature-2026-observations.md](nature-2026-observations.md) — Real Nature page archetypes behind these patterns
-- [tutorials.md](tutorials.md) — End-to-end walkthroughs
 - [chart-types.md](chart-types.md) — Radar, 3D, scatter patterns
-- [demos.md](demos.md) — Third-party demo map, copyright-aware reference use, and original reimplementation guidance

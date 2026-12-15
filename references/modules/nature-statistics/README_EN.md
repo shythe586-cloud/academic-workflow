@@ -15,12 +15,6 @@
 - Check the flagship `Nature Article` requirements for test tails, exact n, repeat counts, significant and non-significant P values, ANOVA F/df, and t-test t/df.
 - Check `Nature Machine Intelligence` (NMI) legend-level n/error/test definitions, source data, applicable Reporting Summaries, and the separate initial versus final requirements.
 
-## Typical Requests
-
-- "Check whether this Statistical analysis paragraph is Nature-style."
-- "How should I write the error bars, n, and p values in this figure legend?"
-- "The reviewer says the statistics are insufficient; list revision options and draft a response."
-
 ## What You Need To Provide
 
 - Sample size, replicate level, experimental unit, groups, statistical tests, and multiple-comparison method.

@@ -14,12 +14,6 @@
 - Extract reviewable reading materials from PDFs, HTML, or preprint text.
 - Produce reading notes that can support later writing, presentations, or citation checks.
 
-## Typical Requests
-
-- "Turn this PDF into a full Chinese-English Markdown reader."
-- "Translate and explain this paper, placing figures near the relevant text."
-- "Use this DOI to get the paper content and generate a reader with a source map."
-
 ## What You Need To Provide
 
 - PDF, DOI, arXiv link, publisher HTML, title, or pasted text.

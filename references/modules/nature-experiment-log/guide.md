@@ -115,18 +115,6 @@ wiki/实验日志/                              ← 标准层（产出）
 
 将模板文件复制到你的 Obsidian vault 对应位置即可使用。
 
-## 参考示例
-
-`references/` 目录包含三个完整的实验日志示例，覆盖常见实验类型：
-
-| 文件 | 实验类型 |
-|------|---------|
-| `references/example-log.md` | 材料腐蚀浸泡实验 |
-| `references/example-electrochemical.md` | 电化学表征（CV 窗口测试） |
-| `references/example-thermal-stability.md` | 热稳定性实验 |
-
-每个示例均包含完整的 YAML frontmatter 和 Markdown 正文，可直接作为模板修改使用。
-
 ## 可选的飞书 CLI 集成
 
 需要从飞书群获取材料时，使用 `feishu-cli-integration` skill：
@@ -149,7 +137,6 @@ wiki/实验日志/                              ← 标准层（产出）
 
 | 文件 | 用途 |
 |------|------|
-| `references/example-log.md` | 完整实验日志示例 |
 | `wiki/实验日志/实验索引.md` | Dataview 仪表盘 |
 | `wiki/实验日志/异常记录.md` | 异常记录格式 |
 | `wiki/实验日志/公共/设备与试剂追踪.md` | 设备、试剂追踪 |
