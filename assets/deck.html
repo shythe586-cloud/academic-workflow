@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究答辩</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#16282e;color:#153238;display:grid;place-items:center;height:100dvh;font-family:"Microsoft YaHei",system-ui,sans-serif}
+main{position:relative;width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;background:#faf9f4;overflow:hidden}
+.slide{height:100%;padding:5cqw 7cqw 7cqw;display:flex;flex-direction:column;justify-content:center;gap:2cqw}
+[hidden]{display:none!important}
+.eyebrow{font-size:1.45cqw;letter-spacing:.16em;color:#09695e;font-weight:bold}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font:700 5.5cqw/1.2 Georgia,"SimSun",serif}
+h2{font-size:3.6cqw;line-height:1.3}
+p{font-size:2cqw;line-height:1.65;max-width:38em}
+.slide :is(img,svg){max-width:100%;max-height:32cqw;object-fit:contain}
+nav{position:absolute;inset:auto 7cqw 2cqw;display:flex;align-items:center;gap:1cqw;padding-top:1cqw;border-top:1px solid #b5c6c1;font-size:1.3cqw}
+output{margin-right:auto;font-variant-numeric:tabular-nums}
+button{background:transparent;font:inherit;color:#13594e;border:0;cursor:pointer;padding:.3em .55em}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,button:enabled:hover{outline:2px solid currentColor}
+.notes{display:none;position:absolute;inset:auto 6cqw 7cqw;padding:1.6cqw 2cqw;color:white;background:#16363bf5;font-size:1.8cqw;line-height:1.6;max-height:38cqw;overflow:auto}
+main.show-notes .notes{display:block}
+@page{size:16in 9in;margin:0}
+@media print{
+ body,main{display:block;width:16in;height:auto;overflow:visible;background:white}
+ .slide,.slide[hidden]{display:flex!important;height:9in;break-after:page}
+ .slide:last-of-type{break-after:auto}
+ nav,.notes,main.show-notes .notes{display:none!important}
+}
+</style>
+<main>
+  <section class="slide">
+    <div class="eyebrow">研究问题</div>
+    <h1>研究题目</h1>
+    <p>用一句话概括最重要的发现。</p>
+    <aside class="notes">从听众熟悉的问题切入。</aside>
+  </section>
+  <section class="slide" hidden>
+    <div class="eyebrow">关键证据</div>
+    <h2>这组对照能说明什么？</h2>
+    <p>在这里放置图件及解释，并注明比较条件和适用范围。</p>
+    <aside class="notes">解释横纵轴，再指出最值得关注的差异。</aside>
+  </section>
+  <nav aria-label="演示控制">
+    <output aria-live="polite"></output>
+    <button id="prev">上一页</button><button id="next">下一页</button>
+    <button id="notes" aria-pressed="false">备注 N</button><button id="full">全屏 F</button>
+  </nav>
+</main>
+<script>
+const get=s=>document.querySelector(s), pages=[...document.querySelectorAll('.slide')];
+let current=0;
+function show(i){
+  current=Math.min(pages.length-1,Math.max(0,i));
+  pages.forEach((el,n)=>el.hidden=n!==current);
+  get('output').textContent=`${current+1} / ${pages.length}`;
+  get('#prev').disabled=current===0;
+  get('#next').disabled=current===pages.length-1;
+  if(location.hash!==`#${current+1}`) history.replaceState(null,'',`#${current+1}`);
+}
+function locate(){show((parseInt(location.hash.slice(1),10)||1)-1)}
+get('#prev').onclick=()=>show(current-1);
+get('#next').onclick=()=>show(current+1);
+get('#notes').onclick=()=>get('#notes').setAttribute('aria-pressed',String(get('main').classList.toggle('show-notes')));
+get('#full').onclick=async()=>{
+  try{if(document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen()}
+  catch{get('#full').textContent='请用浏览器全屏'}
+};
+addEventListener('hashchange',locate);
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.isContentEditable)return;
+  if(e.key===' '&&e.target.tagName==='BUTTON')return;
+  const act={ArrowRight:()=>show(current+1),PageDown:()=>show(current+1),' ':()=>show(current+1),
+    ArrowLeft:()=>show(current-1),PageUp:()=>show(current-1),Home:()=>show(0),End:()=>show(pages.length-1),
+    n:()=>get('#notes').click(),f:()=>get('#full').click()}[e.key];
+  if(act){e.preventDefault();act()}
+});
+locate();
+</script>
+</html>
