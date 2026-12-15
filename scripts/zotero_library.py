@@ -20,12 +20,12 @@ class Zotero:
         self.http.headers.update({'Zotero-Server-ID':sid,'Zotero-API-Version':'3'})
         self.store = Path(os.environ.get('LOCALAPPDATA',Path.home()))/'AcademicWorkflow'/(hashlib.sha256(sid.encode()).hexdigest()+'.dpapi')
         self.key = None
-        if self.store.exists():
+        if os.name == 'nt' and self.store.exists():
             import win32crypt
             self.key = win32crypt.CryptUnprotectData(self.store.read_bytes(),None,None,None,0)[1].decode()
 
     def authorize(self):
-        response = self.http.post(BASE+'local/authorize',json={'appName':'Academic Workflow (Codex)'},timeout=300)
+        response = self.http.post(BASE+'local/authorize',json={'appName':'Academic Workflow'},timeout=300)
         response.raise_for_status()
         auth = response.json()
         if auth.get('remember'):

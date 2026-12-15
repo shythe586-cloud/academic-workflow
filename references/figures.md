@@ -5,7 +5,7 @@
 新项目首张重要图先给 1–2 个有代表性的真实预览供选择，再批量制作。已有参考、已定风格或明确直接完成时跳过。总纲只记项目的字体、配色、线宽、轴、图例、版宽、子图与黑白打印要求。改已有图先按 history.md 建检查点，处理嵌入时沿用主稿，保存前后核对源文件和渲染结果。
 
 1. 确认图要回答的问题、数据文件与字段、单位、分组和指标定义。指定修改图 5 配色时仅重绘这一图，核对数值、坐标范围和标签未变。缺少数据时可以画有依据的结构示意图，不能伪造实验曲线。
-2. 用 `resolve.py` 定位 `nature-figure`，按需读取同目录的 `references/chart-types.md`、`references/figure-legend-conventions.md`、`references/vector-schematic-style-rules.md` 或 `references/qa-contract.md`。这些资源提供方法，不进入其生图、后端偏好写入或示例素材流程。复杂布局可读 `impeccable` 的 `reference/layout.md`、`typeset.md`。禁止调用生成图像的模型和接口，不能把图交给其他工具代调。
+2. 用 `resolve.py` 定位 `nature-figure`，按需读取同目录的 `references/chart-types.md`、`references/figure-legend-conventions.md`、`references/vector-schematic-style-rules.md` 或 `references/qa-contract.md`。仅取需要的方法。复杂布局可读 `impeccable` 的 `reference/layout.md`、`typeset.md`。区分说明性插图与数据图，保留来源和生成方法。
 3. 常规比较、分布和混淆矩阵可用 Matplotlib、Seaborn。波形和频谱用 NumPy、SciPy，据实标出采样率、窗、时间和频率单位。特殊统计图可用 R。黑白要求下用线型、标记和填充区分组别。多面板共用同一口径和标尺。
 4. 流程和架构优先用内联 SVG 及 HTML 布局，或按题目使用 Visio 等原生工具。SVG 设置明确的 `viewBox`，绘制可编辑文本与路径，嵌入所需样式，避免外部依赖和 `foreignObject`。原生工程要求优先，保留其可编辑对象。HTML 是设计与预览载体，交论文还需独立静态图。
 5. 按实际印刷宽度导出。优先保留矢量 SVG 和 PNG，后者像素宽度至少为 `ceil(宽度毫米 / 25.4 × 300)`。优先导出原始向量，不能靠放大低清位图或改 DPI 标签充数。需要时另给 PDF、HTML、源码。保存数据来源和复现参数，不在图面堆入制作信息。

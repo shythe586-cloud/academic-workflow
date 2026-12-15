@@ -101,63 +101,6 @@ foreach ($p in $paths) {
 
 本层已做降级设计：`always_load_shared` 与三条共享 `on_demand` 缺失时**跳过而非报错**，`static/core/` 两个文件自带等价约束兜底。所以共享层不可用不影响本层工作，只影响与上游的一致性。
 
-### 结构核实记录（2026-11-30）
-
-上游已用 **git clone** 落到 `D:\AI storge\skill 制作\nature-skills\`：
-
-```
-commit  efcd39d975ef7db817c9513e91ea83f6556739eb
-date    2026-11-28 02:24:26 +0000
-msg     chore: update star history
-clone   --depth 1（shallow，无历史；需要历史时 git fetch --unshallow）
-```
-
-> 本机 `github.com:443` 直连不通，系统代理在 `127.0.0.1:7900`。已在该仓库内设为本地配置：
-> `git config http.proxy http://127.0.0.1:7900`。换机器或换代理端口要重设。
-
-解压后实测结构：
-
-```
-skills/                 25 个技能目录（含 nature-shared、nature-polishing、nature-rockmech）
-  nature-shared/core/    reader-workflow / paper-type-taxonomy / ethics / terminology-ledger
-                         / consistency-sweep / main-text-discipline / discussion-argument-language ...
-  nature-polishing/      SKILL.md + manifest.yaml v6.6.0 + static/ + references/ + agents/
-scripts/                 validate-skill-metadata.py / validate-repository.py / validate-readmes.py ...
-```
-
-**交接单描述的架构成立**：`skills/` 包装目录、`nature-shared/` 共享层、router + manifest + axes 都在。
-
-一个教训：`data.jsdelivr.com` 的包索引当时只返回 42 个文件、6 个顶层项（缺 `skills/`、缺 `nature-shared`），
-而实际仓库有 35.9 MB。**第三方索引不可作为结构依据**，以 clone 结果为准。
-
-zip 快照与 git 克隆逐文件比对后仅换行差异（CRLF vs LF），内容一致，说明先前用 zip 装的那一版没有走样。
-
-三项上游校验全部通过：
-
-```
-python scripts/validate-skill-metadata.py   → 25 skill directories, 24 triggerable skills
-python scripts/validate-repository.py       → 25 skill directories checked
-python scripts/validate-readmes.py          → README validation passed
-```
-
-### 当前 git 工作区状态
-
-```
- M README.md                ← 徽章 23→24
- M README_EN.md             ← 徽章 23→24
-?? skills/nature-rockmech/  ← 本覆盖层（未跟踪）
-```
-
-**尚未提交**。要不要提交、提交信息怎么写、是否 fork 后向上游提 PR，由你决定；需要时说一句即可。
-
-为加本技能，改过上游两处（**这是唯一的上游改动，git pull 时会冲突，需重放**）：
-
-1. `README.md` / `README_EN.md` 的 skills 徽章：23 → 24
-2. 两份 README 的技能索引表各加一行 `nature-rockmech`
-
-上游校验器强制要求这两项，不加就是红的。重放方法：pull 之后重跑
-`python scripts/validate-repository.py`，按报错补徽章与索引行即可。
-
 ### 就位后的自检
 
 ```powershell

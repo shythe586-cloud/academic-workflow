@@ -1,6 +1,6 @@
 interface:
   display_name: "academic-workflow"
   short_description: "按学科与研究方法开展理工、人文和社科论文调研、写作、审查与答辩"
-  default_prompt: "用 $academic-workflow 与我协作，先核对已有材料和已定事项，从当前需要解决的问题开始。"
+  default_prompt: "用 $academic-workflow 根据任务和已有材料选择适用方法，遵循项目规范。"
 policy:
   allow_implicit_invocation: true

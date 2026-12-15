@@ -23,13 +23,14 @@
 
 脚本位置为本技能 `scripts/zotero_library.py`，通过 Zotero 10 本地接口访问个人库。运行环境为 Python、requests、PyMuPDF，Windows 持久授权使用 pywin32。若连接失败先检查桌面端和高级设置中的本地通信。写入授权由用户在 Zotero 中选择，拒绝或限流即停止写入。只在用户指定的项目分类下整理，已有条目可能同时归属于多个项目。
 
-```powershell
-$reader = Join-Path $env:USERPROFILE '.codex/skills/academic-workflow/scripts/zotero_library.py'
-python $reader status
-python $reader list '项目名'
-python $reader sync '本次任务的临时清单.json'
-python $reader read '附件或条目键' --pages 1-5
-python $reader read '笔记键'
+从技能安装目录运行，或使用脚本的实际路径。
+
+```text
+python scripts/zotero_library.py status
+python scripts/zotero_library.py list '项目名'
+python scripts/zotero_library.py sync '本次任务的临时清单.json'
+python scripts/zotero_library.py read '附件或条目键' --pages 1-5
+python scripts/zotero_library.py read '笔记键'
 ```
 
 `sync` 使用 UTF-8 JSON，`data` 用 Zotero 可写题录字段，`pdf` 相对于清单或使用绝对路径。清单由执行者整理，用户无需手填。例子中的占位字段必须换成核实内容。
