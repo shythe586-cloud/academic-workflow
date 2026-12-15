@@ -4,6 +4,7 @@
 
 | 来源 | 使用范围与许可 |
 | --- | --- |
+| [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills-codex) | `academic-argument`、`academic-case-study` 和 `academic-theory` 为中文选编，原作者 Cheng-I Wu © 2026。各指南末尾列出原文和改动，适用 [CC BY-NC 4.0](references/LICENSE-ARS.txt)。 |
 | [Nature Skills](https://github.com/Yuan1z0825/nature-skills) | `nature-*` 系列方法及共享资料，随附 [Apache 2.0](references/modules/nature-shared/LICENSE)。其中单独标明许可的内容见下。 |
 | [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | 实验规划、审查、主张核对、HTML 渲染和共享评审资料，保留 [MIT 许可](references/modules/shared-references/LICENSE)。 |
 | [Impeccable](https://github.com/pbakaus/impeccable) | `impeccable` 设计参考，保留 [Apache 2.0](references/modules/impeccable/LICENSE) 和 [NOTICE](references/modules/impeccable/NOTICE.md)。 |

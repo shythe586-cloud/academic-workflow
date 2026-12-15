@@ -1,5 +1,6 @@
 """Sync reading lists via Zotero 10 local API. No SQLite access."""
 import argparse, hashlib, html, json, os, re, sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import url2pathname
 from urllib.parse import urlsplit
@@ -136,6 +137,67 @@ def identity(d):
     return re.sub(r'\W','',d.get('title','').casefold()), year[0] if year else ''
 
 
+def norm(s):
+    return re.sub(r'\W', '', (s or '').casefold())
+
+
+def authors(d):
+    names = (norm(c.get('name') or (c.get('lastName','') + c.get('firstName','')))
+             for c in d.get('creators', []) if c.get('creatorType', 'author') == 'author')
+    return tuple(filter(None,names))
+
+
+def pages(d):
+    return re.sub(r'\s+', '', re.sub('[–—−]', '-', d.get('pages') or '')).casefold()
+
+
+def book_match(a, b):
+    """Different editions stay separate, ambiguous metadata needs review."""
+
+    def isbns(d):
+        return {re.sub('[^0-9X]', '', token.upper()) for token in
+                re.findall(r'(?<!\d)(?:97[89][ -]?)?(?:\d[ -]?){9}[\dXx](?!\d)', d.get('ISBN','') or '')}
+
+    if a.get('itemType') != b.get('itemType'):
+        return False
+    left, right = isbns(a), isbns(b)
+    shared = bool(left & right)
+    fields = [(authors(a), authors(b))]
+    fields.extend((norm(a.get(k)), norm(b.get(k))) for k in ('publisher','edition','volume','bookTitle'))
+    if a.get('itemType') == 'bookSection':
+        if pages(a) and pages(b) and pages(a)!=pages(b):
+            raise ValueError('Check chapter page ranges: '+a['title'])
+        if not (doi(a) and doi(a)==doi(b)) and not (pages(a) and pages(a)==pages(b)):
+            raise ValueError('Need matching chapter pages or DOI: '+a['title'])
+    if (left and right and not shared) or any(x and y and x != y for x,y in fields):
+        if shared or (doi(a) and doi(a)==doi(b)):
+            raise ValueError('Conflicting edition metadata: '+a['title'])
+        return False
+    if (doi(a) and doi(a)==doi(b)) or shared or all(x and x==y for x,y in fields[:3]):
+        return True
+    raise ValueError('Check author, publisher, edition or ISBN before reusing: '+a['title'])
+
+
+def verify_candidate(a,b):
+    """Title and year alone never authorize attaching a PDF or notes."""
+    same_doi = bool(doi(a) and doi(a)==doi(b))
+    if a.get('itemType') != b.get('itemType'):
+        raise ValueError('Check conflicting item types: '+a['title'])
+    if a.get('itemType') in {'book','bookSection'}:
+        return book_match(a,b)
+    fields = [(authors(a),authors(b)), (pages(a),pages(b))]
+    fields.extend((norm(a.get(k)),norm(b.get(k))) for k in
+                  ('publicationTitle','proceedingsTitle','university','volume','issue','articleNumber'))
+    if any(x and y and x!=y for x,y in fields):
+        raise ValueError('Check conflicting authors, source or pagination: '+a['title'])
+    if same_doi:
+        return True
+    venue = any(x and x==y for x,y in fields[2:5])
+    if not (authors(a) and authors(a)==authors(b) and venue):
+        raise ValueError('Ambiguous title/year, verify authors and source: '+a['title'])
+    return True
+
+
 def match(z, d):
     options = {}
     for query in filter(None,[doi(d),d['title']]):
@@ -144,7 +206,8 @@ def match(z, d):
             if doi(d) and doi(d)==doi(old) or identity(d)==identity(old):
                 if doi(d) and doi(old) and doi(d)!=doi(old):
                     raise ValueError('Check conflicting DOI for '+d['title'])
-                options[item['key']]=item
+                if verify_candidate(d,old):
+                    options[item['key']]=item
     if len(options)>1:
         raise ValueError('Check duplicate records: '+str(list(options)))
     return next(iter(options.values()),None)
@@ -152,6 +215,38 @@ def match(z, d):
 
 def pdfs(z,children):
     return [(a['key'],z.file(a['key'])) for a in children if a['data'].get('contentType')=='application/pdf']
+
+
+class NoteText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.chunks = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {'p','div','li','br','h2','blockquote','tr','td'}:
+            self.chunks.append('\n')
+
+    def handle_endtag(self, tag):
+        self.handle_starttag(tag, ())
+
+    def handle_data(self, data):
+        self.chunks.append(data)
+
+
+def paragraphs(markup,marker):
+    parser = NoteText()
+    parser.feed(markup)
+    parser.close()
+    text = [' '.join(s.split()) for s in ''.join(parser.chunks).splitlines() if s.strip()]
+    return text[1:] if text and text[0]==marker else text
+
+
+def check_note(children,marker,body,key):
+    own = [a for a in children if a['data']['itemType']=='note' and
+           any(t['tag']==marker for t in a['data'].get('tags',[]))]
+    if len(own)>1 or (own and paragraphs(own[0]['data']['note'],marker)!=paragraphs(body,marker)):
+        raise ValueError('NOTE_CONFLICT: '+key+' 已有精读笔记与输入不一致或存在多份，原笔记保留，请核对')
+    return bool(own)
 
 
 def sync(z, folders, project, row, root):
@@ -176,6 +271,10 @@ def sync(z, folders, project, row, root):
     else:
         key=z.create('items',dict(d,collections=[candidate]))
     children=z.get(f'items/{key}/children')
+    if read:
+        marker = 'AI 精读 · '+project
+        body = '<h2>'+html.escape(marker)+'</h2>'+''.join('<p>'+html.escape(line)+'</p>' for line in note.splitlines() if line.strip())
+        check_note(children,marker,body,key)
     if source:
         z.upload(key,children,source)
         children=z.get(f'items/{key}/children')
@@ -183,14 +282,8 @@ def sync(z, folders, project, row, root):
     available = any(path for _,path in paths)
     if read and not available:
         raise ValueError('Missing local PDF: '+key)
-    if read:
-        marker = 'AI 精读 · '+project
-        body = '<h2>'+html.escape(marker)+'</h2>'+''.join('<p>'+html.escape(line)+'</p>' for line in note.splitlines() if line.strip())
-        own = [a for a in children if a['data']['itemType']=='note' and any(t['tag']==marker for t in a['data']['tags'])]
-        if not own:
-            z.create('items',dict(itemType='note',parentItem=key,note=body,tags=[{'tag':marker}]))
-        elif not any(note.replace('\n','') in html.unescape(re.sub('<[^>]+>','',a['data']['note'])).replace('\n','') for a in own):
-            print('Preserved edited AI note, review changes manually: '+key,file=sys.stderr)
+    if read and not check_note(children,marker,body,key):
+        z.create('items',dict(itemType='note',parentItem=key,note=body,tags=[{'tag':marker}]))
     current=z.get('items/'+key)
     old=current['data']
     cols=list(old['collections'])

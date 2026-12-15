@@ -1,6 +1,6 @@
 # Academic Workflow · 论文与科研工作流
 
-从找文献、设计实验到写作、核数和答辩，只需一个 `academic-workflow` 入口。工作流按当前任务调用 33 个内部模块和共享资源，每篇论文各自保存材料和进度。
+从精读文献、理论论证、调查和实验设计到写作、核数和答辩，只需一个 `academic-workflow` 入口。工作流按当前任务调用 38 个内部模块和共享资源，每篇论文各自保存材料和进度。
 
 ## 复制这一句话给你的 AI
 
@@ -14,6 +14,10 @@
 
 打开一个新对话，在 Codex 里输入 `$academic-workflow` 并说明任务。在 Claude Code 里可用 `/academic-workflow`。如果客户端尚未发现技能，请重启后再试。
 
+论文默认协作完成。已确认的选文、论点和提纲会沿用。明确委托独立完成时，工作流在委托范围内推进。修改已有稿件时只处理受影响的内容，局部撤销前核对发布版本和后续手改。
+
+使用 [`/learn`](references/learn.md) 并附具体反馈时，默认局部修正当前稿并记录可复用的经验。仅讨论时用 `/learn 先讨论`。同一条消息里的各项反馈可以分别限定为只改本次、只记录或仅适用于当前项目。
+
 ## 安装步骤（给 AI 或手动安装）
 
 1. 在技能目录和论文项目之外选一个新的短路径，克隆仓库或下载并解压完整 ZIP。进入含 `install.py` 的目录。只复制 `SKILL.md` 会丢失指南、脚本与模板。
@@ -26,7 +30,7 @@
 | 其他使用 `.agents/skills` 的客户端 | `python install.py --target agents` | `~/.agents/skills/academic-workflow` |
 | 自定义位置 | `python install.py --skills-dir "<技能父目录>"` | 自动在该目录下创建 `academic-workflow` |
 
-3. 看到 `Verified academic-workflow: 33 modules` 后，向用户报告实际路径和校验结果。安装副本可独立使用，无需保留下载目录。之后也可以在安装目录运行 `python install.py --check`，使用安装时相同的目标参数。
+3. 看到 `Verified academic-workflow: 38 modules` 后，向用户报告实际路径和校验结果。安装副本可独立使用，无需保留下载目录。之后也可以在安装目录运行 `python install.py --check`，使用安装时相同的目标参数。
 
 安装器按 [清单](manifest.json) 核对文件的 SHA-256 和模块入口。遇到同名目录只做检查，不覆盖本地改动。Codex 已有 `~/.codex/skills/academic-workflow` 或自定义 `CODEX_HOME` 下的旧版时优先检查旧版。版本不一致时，先保存旧目录到技能目录之外，再重新安装。Windows 若报路径过长，请用较短的下载路径。
 
